@@ -117,31 +117,43 @@
       margin-bottom: 16px;
     }
 
-    .fake-link-box {
+    .fake-link-btn {
+      display: block;
+      width: 100%;
       background-color: #f1f5f9;
-      border: 1px dashed var(--alert);
+      border: 2px dashed var(--alert);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       font-family: Consolas, monospace;
-      font-size: 17px;
+      font-size: 18px;
+      font-weight: 700;
       color: var(--alert);
       direction: ltr;
       text-align: center;
-      margin-bottom: 24px;
-      user-select: all;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
-    .question {
-      font-size: 18px;
-      font-weight: 700;
+    .fake-link-btn:hover {
+      background-color: var(--alert-soft);
+    }
+
+    .caught-only {
       text-align: center;
-      margin-bottom: 16px;
+      padding: 40px 20px;
     }
 
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .caught-only-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--alert);
+      margin-bottom: 12px;
+    }
+
+    .caught-only-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     button {
@@ -359,78 +371,15 @@
         החשבון שלך ייחסם בעוד 3 דקות! כדי לשמור עליו, עליך לאמת את הפרטים עכשיו בקישור הבא:
       </p>
 
-      <div class="fake-link-box" aria-label="קישור לדוגמה לא לחיץ">
+      <button type="button" class="fake-link-btn" id="btn-click">
         gameland-help.example
-      </div>
-
-      <p class="question">מה הייתם עושים עכשיו?</p>
-
-      <div class="actions">
-        <button type="button" class="btn-alert" id="btn-click">לאמת עכשיו</button>
-        <button type="button" class="btn-safe" id="btn-stop">לעצור ולבדוק בדרך אחרת</button>
-      </div>
+      </button>
     </section>
 
     <!-- מסך תוצאה: לחצו -->
-    <section id="caught-screen" class="card hidden" aria-live="polite">
-      <span class="result-badge caught">תרגיל: נתפסת!</span>
-      <h1 class="result-title">אם זה היה אמיתי, עכשיו הרמאי היה מקבל את הפרטים שלך.</h1>
-      <p class="result-intro">
-        ההודעה נבנתה כדי להלחיץ אותך ולגרום לך למהר. בדף זה לא נאסף שום מידע, אבל בהודעה אמיתית כזו עוצרים לפני שלוחצים.
-      </p>
-
-      <div class="core-rule">
-        הודעה שמלחיצה אותך ללחוץ על קישור או למסור פרטים? עוצרים, ובודקים בדרך אחרת.
-      </div>
-
-      <h2 class="signs-title">ארבעת סימני האזהרה שכדאי להכיר:</h2>
-      <ul class="signs-list">
-        <li><span class="sign-name">1. לחץ או פיתוי:</span> טיימר שרץ לאחור והודעות קופצות ("החשבון ייחסם") נועדו לגרום לך לפעול בלי לחשוב.</li>
-        <li><span class="sign-name">2. שולח לא מדויק:</span> השם "גיימלנד" נראה מוכר, אבל אי אפשר לסמוך רק על השם שמופיע בהודעה.</li>
-        <li><span class="sign-name">3. קישור מוזר:</span> הכתובת <span dir="ltr">gameland-help.example</span> שונה מהכתובת הרשמית <span dir="ltr">gameland.example</span>.</li>
-        <li><span class="sign-name">4. בקשת פרטים:</span> מבקשים "לאמת פרטים" דרך קישור מהודעה. לא מוסרים סיסמה או פרטי אשראי בקישור כזה.</li>
-      </ul>
-
-      <div class="after-box">
-        <h3>ואם כבר לחצתם בהודעה אמיתית?</h3>
-        <ol>
-          <li>מספרים מיד להורה או למבוגר אחר.</li>
-          <li>מחליפים סיסמה, באתר הרשמי בלבד.</li>
-          <li>מסרתם פרטי אשראי? ההורים מתקשרים לחברת האשראי.</li>
-        </ol>
-        <p style="margin-top: 8px; font-size: 15px;">
-          מוקדי סיוע הפועלים 24 שעות ביממה: <strong>105</strong> (פגיעה בילדים ובני נוער ברשת), <strong>119</strong> (דיווח על אירועי סייבר).
-        </p>
-      </div>
-
-      <button type="button" class="btn-outline" id="btn-retry-caught">להתחיל מחדש</button>
-    </section>
-
-    <!-- מסך תוצאה: עצרו -->
-    <section id="saved-screen" class="card hidden" aria-live="polite">
-      <span class="result-badge saved">כל הכבוד!</span>
-      <h1 class="result-title">עצרתם בזמן, ולא נתתם ללחץ לנהל אתכם.</h1>
-      <p class="result-intro">
-        לא לוחצים על הקישור בהודעה. נכנסים לבד לאתר הרשמי, או מתקשרים למספר שמופיע בו.
-      </p>
-
-      <div class="core-rule">
-        הודעה שמלחיצה אותך ללחוץ על קישור או למסור פרטים? עוצרים, ובודקים בדרך אחרת.
-      </div>
-
-      <h2 class="signs-title">הסימנים שעזרו לזהות שזו מלכודת:</h2>
-      <ul class="signs-list">
-        <li><span class="sign-name">1. לחץ או פיתוי:</span> טיימר של 3:00 דקות והתראות קופצות שנועדו להלחיץ.</li>
-        <li><span class="sign-name">2. שולח לא מדויק:</span> הודעה שמגיעה בשם מוכר לא מוכיחה שהיא אמיתית.</li>
-        <li><span class="sign-name">3. קישור מוזר:</span> הכתובת <span dir="ltr">gameland-help.example</span> אינה הכתובת הרשמית <span dir="ltr">gameland.example</span>.</li>
-        <li><span class="sign-name">4. בקשת פרטים:</span> בקשה לאמת פרטים דרך קישור חשוד.</li>
-      </ul>
-
-      <p style="font-size: 16px; color: var(--ink-muted);">
-        שימו לב: סימן אחד לא תמיד מוכיח, וגם הודעה בלי שגיאות יכולה להיות מזויפת.
-      </p>
-
-      <button type="button" class="btn-outline" id="btn-retry-saved">להתחיל מחדש</button>
+    <section id="caught-screen" class="card caught-only hidden" aria-live="assertive">
+      <h1 class="caught-only-title">נתפסת!</h1>
+      <p class="caught-only-text">פרטיך נלקחים ברגע זה ממש</p>
     </section>
   </main>
 
@@ -457,7 +406,6 @@
 
     const simScreen = document.getElementById("sim-screen");
     const caughtScreen = document.getElementById("caught-screen");
-    const savedScreen = document.getElementById("saved-screen");
     const timerEl = document.getElementById("timer");
     const timerStatusEl = document.getElementById("timer-status");
     const toastContainer = document.getElementById("toast-container");
@@ -526,7 +474,6 @@
 
       simScreen.classList.remove("hidden");
       caughtScreen.classList.add("hidden");
-      savedScreen.classList.add("hidden");
 
       timerId = setInterval(() => {
         remaining -= 1;
@@ -562,20 +509,8 @@
       stopTimers();
       clearPopups();
       simScreen.classList.add("hidden");
-      savedScreen.classList.add("hidden");
       caughtScreen.classList.remove("hidden");
     });
-
-    document.getElementById("btn-stop").addEventListener("click", () => {
-      stopTimers();
-      clearPopups();
-      simScreen.classList.add("hidden");
-      caughtScreen.classList.add("hidden");
-      savedScreen.classList.remove("hidden");
-    });
-
-    document.getElementById("btn-retry-caught").addEventListener("click", startDemo);
-    document.getElementById("btn-retry-saved").addEventListener("click", startDemo);
 
     startDemo();
   </script>
